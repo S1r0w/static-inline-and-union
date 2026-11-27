@@ -12,7 +12,7 @@ private:
         double d;
         char c;
     };
-    Type history[10]; // <-- Исправлено: массив на 10 элементов
+    Type history[10];
     size_t historySize{0};
     static inline size_t totalChanges{0};
 
@@ -21,9 +21,6 @@ private:
             history[historySize] = newType;
             ++historySize;
         }
-        // Массив history ограничен 10 элементами для экономии памяти объекта,
-        // поэтому записываем только пока есть место. Статический счётчик totalChanges
-        // считает общую статистику по программе и увеличивается всегда.
         ++totalChanges;
     }
 
@@ -38,17 +35,17 @@ private:
 
 public:
     Value(int v) : type{Type::Int}, i{v} {
-        history[0] = Type::Int; // <-- Исправлено: запись в нулевой элемент
+        history[0] = Type::Int; 
         historySize = 1;
     }
 
     Value(double v) : type{Type::Double}, d{v} {
-        history[0] = Type::Double; // <-- Исправлено: запись в нулевой элемент
+        history[0] = Type::Double; 
         historySize = 1;
     }
 
     Value(char v) : type{Type::Char}, c{v} {
-        history[0] = Type::Char; // <-- Исправлено: запись в нулевой элемент
+        history[0] = Type::Char; 
         historySize = 1;
     }
 
@@ -81,8 +78,6 @@ public:
     void toChar() {
         if (type == Type::Char) return;
         if (type == Type::Double) {
-            // Сначала отбрасываем дробную часть через int, затем приводим к char,
-            // чтобы явно получить символ по целому коду независимо от знаковости char.
             int temp = static_cast<int>(d);
             c = static_cast<char>(temp);
         } else if (type == Type::Int) {
